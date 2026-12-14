@@ -25,3 +25,4 @@ CREATE TABLE IF NOT EXISTS fact_issues (
     comments INT,
     loaded_at TIMESTAMP DEFAULT NOW()
 );
+ALTER TABLE dim_repo ADD COLUMN IF NOT EXISTS health_updated_at TIMESTAMP;
