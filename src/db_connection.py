@@ -7,7 +7,7 @@ load_dotenv()
 
 def get_connection():
     connection = psycopg2.connect(
-        host=os.getenv("DB_HOST", "localhost"),
+        host=os.getenv("RADAR_DB_HOST", "localhost"),
         port=5432,
         dbname="radar",
         user="postgres",
