@@ -1,7 +1,12 @@
 import glob
 import json
 import os
+import sys
+import logging
 import pandas as pd
+from log_setup import setup_logging
+
+setup_logging()
 
 
 def get_repo_name(repository_url):
@@ -25,17 +30,17 @@ def get_difficulty(label_names):
 
 raw_files = glob.glob("data/raw/issues_*.json")
 if len(raw_files) == 0:
-    print("No raw file found. Run extract.py first")
-    exit()
+    logging.error("No raw file found. Run extract.py first")
+    sys.exit(1)
 
 latest_file = max(raw_files)
-print("Reading", latest_file)
+logging.info(f"Reading {latest_file}")
 
 with open(latest_file, "r", encoding="utf-8") as input_file:
     raw_issues = json.load(input_file)
 
 issues_table = pd.DataFrame(raw_issues)
-print("Issues before cleaning:", len(issues_table))
+logging.info(f"Issues before cleaning: {len(issues_table)}")
 
 # keep only the columns we need
 issues_table = issues_table[["id", "title", "html_url", "repository_url",
@@ -62,5 +67,5 @@ issues_table = issues_table.drop(columns=["repository_url", "labels"])
 
 os.makedirs("data/clean", exist_ok=True)
 issues_table.to_csv("data/clean/issues_clean.csv", index=False)
-print("Issues after cleaning:", len(issues_table))
-print("Saved to data/clean/issues_clean.csv")
+logging.info(f"Issues after cleaning: {len(issues_table)}")
+logging.info("Saved to data/clean/issues_clean.csv")
