@@ -25,6 +25,12 @@ with DAG(
         bash_command="cd /opt/airflow/project && python src/transform.py",
     )
 
+    quality_check_task = BashOperator(
+        task_id="quality_check",
+        bash_command="cd /opt/airflow/project && python src/quality.py clean_file",
+        retries=0,
+    )
+
     load_task = BashOperator(
         task_id="load",
         bash_command="cd /opt/airflow/project && python src/load.py",
@@ -35,4 +41,10 @@ with DAG(
         bash_command="cd /opt/airflow/project && python src/repo_health.py",
     )
 
-    extract_task >> transform_task >> load_task >> health_task
+    score_check_task = BashOperator(
+        task_id="quality_check_scores",
+        bash_command="cd /opt/airflow/project && python src/quality.py health_scores",
+        retries=0,
+    )
+
+    extract_task >> transform_task >> quality_check_task >> load_task >> health_task >> score_check_task
