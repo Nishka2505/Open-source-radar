@@ -26,3 +26,12 @@ CREATE TABLE IF NOT EXISTS fact_issues (
     loaded_at TIMESTAMP DEFAULT NOW()
 );
 ALTER TABLE dim_repo ADD COLUMN IF NOT EXISTS health_updated_at TIMESTAMP;
+CREATE TABLE IF NOT EXISTS run_log (
+    run_id SERIAL PRIMARY KEY,
+    run_time TIMESTAMP DEFAULT NOW(),
+    rows_extracted INT,
+    rows_loaded INT,
+    status TEXT
+);
+
+ALTER TABLE fact_issues ADD COLUMN IF NOT EXISTS last_seen DATE;
